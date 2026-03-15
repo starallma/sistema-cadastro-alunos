@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Sistema de Alunos</title>
+    <meta charset="UTF-8">
+</head>
+
+<body>
+
+<h1>Cadastro de Alunos</h1>
+
+<a th:href="@{/alunos/novo}">
+    <button>Novo Aluno</button>
+</a>
+
+<br><br>
+
+<table border="1">
+
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Curso</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="aluno : ${alunos}">
+        <td th:text="${aluno.id}"></td>
+        <td th:text="${aluno.nome}"></td>
+        <td th:text="${aluno.email}"></td>
+        <td th:text="${aluno.curso}"></td>
+
+        <td>
+
+            <a th:href="@{/alunos/editar/{id}(id=${aluno.id})}">
+                Editar
+            </a>
+
+            |
+
+            <a th:href="@{/alunos/excluir/{id}(id=${aluno.id})}">
+                Excluir
+            </a>
+
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cadastro de Aluno</title>
+    <meta charset="UTF-8">
+</head>
+
+<body>
+
+<h1>Cadastro de Aluno</h1>
+
+<form th:action="@{/alunos/salvar}" th:object="${aluno}" method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    <label>Nome:</label>
+    <br>
+    <input type="text" th:field="*{nome}" required>
+    <br><br>
+
+    <label>Email:</label>
+    <br>
+    <input type="email" th:field="*{email}" required>
+    <br><br>
+
+    <label>Curso:</label>
+    <br>
+    <input type="text" th:field="*{curso}" required>
+    <br><br>
+
+    <button type="submit">
+        Salvar
+    </button>
+
+</form>
+
+<br>
+
+<a th:href="@{/alunos}">
+    Voltar para lista
+</a>
+
+</body>
+</html>
